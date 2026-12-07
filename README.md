@@ -166,3 +166,35 @@ Once you have a functioning project, consider adding more features to test your 
 * Make the free app variant display interstitial ads between the main activity and the joke-displaying activity.
 * Have the app display a loading indicator while the joke is being fetched from the server.
 * Write a Gradle task that starts the GCE dev server, runs all the Android tests, and shuts down the dev server.
+
+# Customize
+setopt PROMPT_SUBST
+
+pick_hero() {
+    local -a heroes=(
+        '%F{#FF5555}IronMan%f 🤖'
+        '%F{#6699FF}Captain%f 🛡️'
+        '%F{#FFD700}Thor%f 🔨'
+        '%F{#50FA7B}Hulk%f 👊'
+        '%F{#FF4444}Spidey%f 🕷️'
+        '%F{#AAAAAA}Batman%f 🦇'
+        '%F{#FF5555}Flash%f ⚡'
+        '%F{#BD93F9}Hawkeye%f 🏹'
+        '%F{#FFB86C}ShangChi%f 🐉'
+        '%F{#BD93F9}DoctorStrange%f 🔮'
+        '%F{#FFD700}Wolverine%f 🐺'
+        '%F{#FF5555}Deadpool%f ⚔️'
+        '%F{#FFB86C}GhostRider%f 💀'
+        '%F{#50FA7B}GreenLantern%f 💚'
+        '%F{#8BE9FD}Aquaman%f 🔱'
+        '%F{#FF79C6}Magneto%f 🧲'
+        '%F{#F8F8F2}MoonKnight%f 🌙'
+        '%F{#FFB86C}HumanTorch%f 🔥'
+        '%F{#8BE9FD}Iceman%f 🧊'
+        '%F{#FF5555}ScarletWitch%f 🪄'
+    )
+
+    print -r -- "${heroes[$((RANDOM % ${#heroes} + 1))]}"
+}
+
+PROMPT='$(pick_hero) %F{#8BE9FD}%1~%f 👉 '
